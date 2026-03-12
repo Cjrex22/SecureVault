@@ -1,0 +1,38 @@
+// ============================================================
+// FILE: build.gradle
+// ============================================================
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'com.securevault'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+javafx {
+    version = "21.0.1"
+    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.swing' ]
+}
+
+dependencies {
+    // SQLite JDBC Driver
+    implementation 'org.xerial:sqlite-jdbc:3.44.1.0'
+    // PDFBox for rendering PDFs in memory
+    implementation 'org.apache.pdfbox:pdfbox:3.0.1'
+    // JNA for native window constraints (e.g., blocking screenshots)
+    implementation 'net.java.dev.jna:jna:5.14.0'
+    implementation 'net.java.dev.jna:jna-platform:5.14.0'
+}
+
+application {
+    mainClass = 'com.securevault.VaultApp'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
